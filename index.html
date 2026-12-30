@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive registration and login demo built with HTML, CSS and JavaScript.">
+  <title>Account Portal | Register & Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="intro-panel">
+      <a class="brand" href="#" aria-label="Account Portal home"><span class="brand-mark">A</span> account portal</a>
+      <div class="intro-copy">
+        <p class="eyebrow">A simple, secure-feeling demo experience</p>
+        <h1>Your space.<br><span>Your account.</span></h1>
+        <p class="intro-text">Create an account, sign in, and view your details in one clean, responsive interface.</p>
+        <div class="feature-list">
+          <div><span class="feature-icon">✓</span><span>Easy account registration</span></div>
+          <div><span class="feature-icon">✓</span><span>Client-side form validation</span></div>
+          <div><span class="feature-icon">✓</span><span>Personal details dashboard</span></div>
+        </div>
+      </div>
+      <p class="intro-footer">HTML · CSS · JavaScript · Local Storage</p>
+    </section>
+
+    <section class="form-panel">
+      <div class="form-wrap">
+        <div id="authView">
+          <div class="mobile-brand"><span class="brand-mark">A</span> account portal</div>
+          <div class="form-heading">
+            <p class="eyebrow" id="formEyebrow">GET STARTED</p>
+            <h2 id="formTitle">Create your account</h2>
+            <p id="formSubtitle">Enter your details to get started.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Account actions">
+            <button class="tab active" id="registerTab" type="button" role="tab" aria-selected="true">Register</button>
+            <button class="tab" id="loginTab" type="button" role="tab" aria-selected="false">Login</button>
+          </div>
+
+          <form id="registerForm" novalidate>
+            <div class="field-grid">
+              <label class="field full">Full name
+                <input id="fullName" name="fullName" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" required>
+                <small class="error" id="fullNameError"></small>
+              </label>
+              <label class="field">Age
+                <input id="age" name="age" type="number" min="1" max="120" placeholder="Your age" required>
+                <small class="error" id="ageError"></small>
+              </label>
+              <label class="field">Phone number
+                <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit number" autocomplete="tel" required>
+                <small class="error" id="phoneError"></small>
+              </label>
+              <label class="field full">Email address
+                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                <small class="error" id="emailError"></small>
+              </label>
+              <label class="field full">Address
+                <textarea id="address" name="address" rows="2" placeholder="Your full address" autocomplete="street-address" required></textarea>
+                <small class="error" id="addressError"></small>
+              </label>
+              <label class="field full">Pincode
+                <input id="pincode" name="pincode" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit pincode" required>
+                <small class="error" id="pincodeError"></small>
+              </label>
+              <label class="field full">Password
+                <input id="registerPassword" name="password" type="password" placeholder="At least 6 characters" autocomplete="new-password" required>
+                <small class="error" id="registerPasswordError"></small>
+              </label>
+            </div>
+            <button class="primary-button" type="submit">Create account <span aria-hidden="true">→</span></button>
+            <p class="form-note">Already registered? <button class="text-button" type="button" data-switch="login">Sign in</button></p>
+          </form>
+
+          <form id="loginForm" class="hidden" novalidate>
+            <label class="field">Email or phone number
+              <input id="loginIdentity" name="identity" type="text" placeholder="Enter your email or phone" autocomplete="username" required>
+              <small class="error" id="loginIdentityError"></small>
+            </label>
+            <label class="field login-password">Password
+              <input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+              <small class="error" id="loginPasswordError"></small>
+            </label>
+            <button class="primary-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            <p class="form-note">New here? <button class="text-button" type="button" data-switch="register">Create an account</button></p>
+          </form>
+          <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+        </div>
+
+        <section id="dashboardView" class="hidden">
+          <div class="dashboard-top">
+            <div><p class="eyebrow">YOUR ACCOUNT</p><h2>Welcome, <span id="welcomeName">there</span>!</h2><p class="dashboard-subtitle">Here are the details saved with your account.</p></div>
+            <button id="logoutButton" class="outline-button" type="button">Log out</button>
+          </div>
+          <div class="profile-card">
+            <div class="avatar" id="avatarInitials">A</div>
+            <div><h3 id="profileName">Account holder</h3><p id="profileEmail">email@example.com</p></div>
+            <span class="account-pill">Active</span>
+          </div>
+          <h3 class="details-heading">Personal information</h3>
+          <div class="details-grid" id="detailsGrid"></div>
+          <p class="dashboard-tip">Your demo account details are stored in this browser only.</p>
+        </section>
+        <p class="copyright">© <span id="year"></span> Account Portal · Built for learning</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
